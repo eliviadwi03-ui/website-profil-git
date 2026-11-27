@@ -23,36 +23,36 @@ body {
   100% { background-position: 0% 50%; }
 }
 
-/* Elemen Bola Cahaya Melayang */
-.orb {
+/* Container Animasi Emoji Jatuh */
+.emoji-container {
   position: absolute;
-  border-radius: 50%;
-  filter: blur(60px);
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
   z-index: 0;
-  opacity: 0.6;
-  animation: floatOrb 8s ease-in-out infinite alternate;
 }
 
-.orb-1 {
-  width: 260px;
-  height: 260px;
-  background: #818cf8;
-  top: 10%;
-  left: 15%;
+.floating-emoji {
+  position: absolute;
+  top: -10%;
+  font-size: 24px;
+  user-select: none;
+  animation: fallEmoji linear infinite;
+  opacity: 0.7;
 }
 
-.orb-2 {
-  width: 300px;
-  height: 300px;
-  background: #d946ef;
-  bottom: 10%;
-  right: 15%;
-  animation-delay: -4s;
-}
-
-@keyframes floatOrb {
-  0% { transform: translate(0, 0) scale(1); }
-  100% { transform: translate(35px, -40px) scale(1.15); }
+@keyframes fallEmoji {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0.2;
+  }
 }
 
 .kartu {
@@ -74,7 +74,7 @@ body {
   transform: translateY(-6px);
 }
 
-/* Avatar melayang naik-turun */
+/* Avatar berdetak dan berputar lembut */
 .avatar {
   width: 90px;
   height: 90px;
@@ -84,15 +84,14 @@ body {
   border-radius: 50%;
   background: linear-gradient(135deg, #818cf8, #c084fc);
   color: #0f172a;
-  font-weight: 800;
-  font-size: 28px;
+  font-size: 36px;
   box-shadow: 0 8px 20px rgba(129, 140, 248, 0.4);
-  animation: floatAvatar 3s ease-in-out infinite alternate;
+  animation: pulseAvatar 2.5s ease-in-out infinite;
 }
 
-@keyframes floatAvatar {
-  0% { transform: translateY(0px); }
-  100% { transform: translateY(-8px); }
+@keyframes pulseAvatar {
+  0%, 100% { transform: scale(1); box-shadow: 0 8px 20px rgba(129, 140, 248, 0.4); }
+  50% { transform: scale(1.08); box-shadow: 0 12px 30px rgba(192, 132, 252, 0.7); }
 }
 
 h1 {
