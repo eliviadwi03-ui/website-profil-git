@@ -14,6 +14,7 @@ body {
   animation: gradientBG 12s ease infinite;
   color: #f8fafc;
   overflow: hidden;
+  position: relative;
 }
 
 @keyframes gradientBG {
@@ -22,17 +23,50 @@ body {
   100% { background-position: 0% 50%; }
 }
 
+/* Elemen Bola Cahaya Melayang */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  z-index: 0;
+  opacity: 0.6;
+  animation: floatOrb 8s ease-in-out infinite alternate;
+}
+
+.orb-1 {
+  width: 260px;
+  height: 260px;
+  background: #818cf8;
+  top: 10%;
+  left: 15%;
+}
+
+.orb-2 {
+  width: 300px;
+  height: 300px;
+  background: #d946ef;
+  bottom: 10%;
+  right: 15%;
+  animation-delay: -4s;
+}
+
+@keyframes floatOrb {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(35px, -40px) scale(1.15); }
+}
+
 .kartu {
+  position: relative;
+  z-index: 1;
   width: min(90%, 440px);
   padding: 40px 32px;
   text-align: center;
   background: rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 24px;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-  transform: translateY(0);
   transition: transform 0.3s ease;
 }
 
@@ -40,6 +74,7 @@ body {
   transform: translateY(-6px);
 }
 
+/* Avatar melayang naik-turun */
 .avatar {
   width: 90px;
   height: 90px;
@@ -52,6 +87,12 @@ body {
   font-weight: 800;
   font-size: 28px;
   box-shadow: 0 8px 20px rgba(129, 140, 248, 0.4);
+  animation: floatAvatar 3s ease-in-out infinite alternate;
+}
+
+@keyframes floatAvatar {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(-8px); }
 }
 
 h1 {
@@ -76,7 +117,10 @@ h1 {
   margin-bottom: 24px;
 }
 
+/* Tombol dengan efek kilau cahaya */
 button {
+  position: relative;
+  overflow: hidden;
   width: 100%;
   padding: 14px;
   border: 0;
@@ -90,10 +134,25 @@ button {
   transition: all 0.3s ease;
 }
 
+button::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transition: left 0.6s ease;
+}
+
+button:hover::after {
+  left: 150%;
+}
+
 button:hover {
   background: linear-gradient(135deg, #4f46e5, #9333ea);
   box-shadow: 0 6px 20px rgba(147, 51, 234, 0.6);
-  transform: scale(1.02)
+  transform: scale(1.02);
 }
 
 #pesan {
@@ -101,5 +160,5 @@ button:hover {
   font-size: 14px;
   color: #34d399;
   font-weight: 500;
-  min-height: 20px;
+  min-height: 22px;
 }

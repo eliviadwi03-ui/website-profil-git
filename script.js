@@ -1,17 +1,22 @@
 const tombol = document.getElementById("tombolSalam");
 const pesan = document.getElementById("pesan");
+const teksSapaan = "👋 Halo! Semangat terus belajar Git, GitHub, dan Flutter-nya ya!";
+
+let sedangMengetik = false;
 
 tombol.addEventListener("click", function () {
-  pesan.textContent = "👋 Halo! Semangat terus belajar Git, GitHub, dan Flutter-nya ya!";
+  if (sedangMengetik) return;
+  sedangMengetik = true;
+  pesan.textContent = "";
   
-  // Efek animasi teks muncul
-  pesan.style.opacity = 0;
-  let opacity = 0;
-  let timer = setInterval(function () {
-    if (opacity >= 1) {
-      clearInterval(timer);
+  let indeks = 0;
+  const intervalKetik = setInterval(() => {
+    pesan.textContent += teksSapaan.charAt(indeks);
+    indeks++;
+    
+    if (indeks >= teksSapaan.length) {
+      clearInterval(intervalKetik);
+      sedangMengetik = false;
     }
-    opacity += 0.1;
-    pesan.style.opacity = opacity;
-  }, 50);
+  }, 40);
 });
