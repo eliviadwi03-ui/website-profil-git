@@ -1,40 +1,105 @@
-* { box-sizing: border-box; }
-body {
+* {
+  box-sizing: border-box;
   margin: 0;
+  padding: 0;
+}
+
+body {
   min-height: 100vh;
   display: grid;
   place-items: center;
-  font-family: Arial, sans-serif;
-  background: linear-gradient(135deg, #e0e7ff, #fae8ff); /* Nuansa latar belakang diubah */
-  color: #1e1b4b;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #0f172a, #312e81, #581c87);
+  background-size: 400% 400%;
+  animation: gradientBG 12s ease infinite;
+  color: #f8fafc;
+  overflow: hidden;
 }
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
 .kartu {
-  width: min(90%, 420px);
-  padding: 32px;
+  width: min(90%, 440px);
+  padding: 40px 32px;
   text-align: center;
-  background: white;
-  border-radius: 18px;
-  box-shadow: 0 12px 30px #00000018;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 24px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  transform: translateY(0);
+  transition: transform 0.3s ease;
 }
+
+.kartu:hover {
+  transform: translateY(-6px);
+}
+
 .avatar {
-  width: 82px;
-  height: 82px;
-  margin: auto;
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 20px auto;
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: #4338ca; /* Warna avatar diubah jadi ungu */
-  color: white;
-  font-weight: bold;
+  background: linear-gradient(135deg, #818cf8, #c084fc);
+  color: #0f172a;
+  font-weight: 800;
+  font-size: 28px;
+  box-shadow: 0 8px 20px rgba(129, 140, 248, 0.4);
+}
+
+h1 {
   font-size: 24px;
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
 }
-.peran { color: #6d28d9; font-weight: bold; }
+
+.peran {
+  color: #c084fc;
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.deskripsi {
+  font-size: 14px;
+  color: #cbd5e1;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
 button {
-  padding: 12px 18px;
+  width: 100%;
+  padding: 14px;
   border: 0;
-  border-radius: 8px;
-  background: #4338ca; /* Warna tombol diubah jadi ungu */
+  border-radius: 12px;
+  background: linear-gradient(135deg, #6366f1, #a855f7);
   color: white;
+  font-weight: 600;
+  font-size: 15px;
   cursor: pointer;
+  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+  transition: all 0.3s ease;
 }
-button:hover { background: #3730a3; }
+
+button:hover {
+  background: linear-gradient(135deg, #4f46e5, #9333ea);
+  box-shadow: 0 6px 20px rgba(147, 51, 234, 0.6);
+  transform: scale(1.02)
+}
+
+#pesan {
+  margin-top: 16px;
+  font-size: 14px;
+  color: #34d399;
+  font-weight: 500;
+  min-height: 20px;
+}
